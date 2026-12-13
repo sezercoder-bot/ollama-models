@@ -1,0 +1,6 @@
+{"id":"seconds-en","prompt":"Return only the number of seconds in 3 minutes. Reply with digits only.","expected":"180"}
+{"id":"arithmetic-tr","prompt":"19 ile 23 sayılarının toplamı kaçtır? Yalnızca rakamları yaz.","expected":"42"}
+{"id":"format-en","prompt":"Convert HELLO_WORLD to lowercase. Reply with the converted text only, keeping the underscore.","expected":"hello_world"}
+{"id":"python-slice-en","prompt":"In Python, what is the value of len([10, 20, 30, 40][1:3])? Reply with digits only.","expected":"2"}
+{"id":"python-zero-tr","prompt":"Python'da sum(range(4)) ifadesinin sonucu nedir? Yalnızca rakamları yaz.","expected":"6"}
+{"id":"sql-null-en","prompt":"A SQL table has exactly three rows with value column entries NULL, 7, and 7. What does SELECT COUNT(value) return? Reply with digits only.","expected":"2"}
