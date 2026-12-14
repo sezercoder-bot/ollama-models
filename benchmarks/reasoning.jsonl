@@ -1,0 +1,12 @@
+{"id":"clock-tr","prompt":"23.48'den 37 dakika sonrası nedir? Yalnız HH:MM biçiminde yaz.","expected":"00:25"}
+{"id":"bytes-en","prompt":"How many bytes are in 1.5 KiB? Output only digits.","expected":"1536"}
+{"id":"adc-tr","prompt":"8 ölçümün toplamı 5447. Tam sayı bölmesiyle ortalama kaç? Sadece sayı yaz.","expected":"680"}
+{"id":"counter-en","prompt":"An 8-bit unsigned counter starts at 254 and increments five times. Give only the resulting decimal value.","expected":"3"}
+{"id":"rows-en","prompt":"Extract the IDs with ok=true from [{\"id\":7,\"ok\":true},{\"id\":1,\"ok\":false},{\"id\":3,\"ok\":true}]. Return ascending comma-separated IDs without spaces.","expected":"3,7"}
+{"id":"sort-tr","prompt":"12, 2, 21, 4 sayılarını küçükten büyüğe diz. Yalnız virgülle ayır, boşluk kullanma.","expected":"2,4,12,21"}
+{"id":"slice-tr","prompt":"Python ifadesinin değerini tırnaksız yaz. 'ANKARA'[1:5:2]","expected":"NA"}
+{"id":"join-en","prompt":"A table with keys 2,2,3 is inner joined on equality to keys 2,2,2,4. How many result rows? Digits only.","expected":"6"}
+{"id":"missing-tr","prompt":"10, null, 20, 30 ölçümlerinde eksik değerleri atınca ortalama kaçtır? Yalnız tam sayı yaz.","expected":"20"}
+{"id":"latency-en","prompt":"Compute the median latency for 900, 200, 100 and 400 ms. Return only digits.","expected":"300"}
+{"id":"overlap-tr","prompt":"[2,8) ve [5,10) zaman aralıklarının kesişimi kaç saniye sürer? Sadece sayı yaz.","expected":"3"}
+{"id":"utc-en","prompt":"Convert 2026-04-02 01:30 UTC+03:00 to UTC. Use only YYYY-MM-DD HH:MM.","expected":"2026-04-01 22:30"}
