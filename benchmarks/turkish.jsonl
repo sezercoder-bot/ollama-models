@@ -1,0 +1,12 @@
+{"id":"tr-vowel-harmony","prompt":"Türkçede \"ev\" sözcüğüne çokluk eki eklendiğinde oluşan doğru yazım nedir? Yalnızca kelimeyi yaz.","expected":"evler"}
+{"id":"tr-suffix-locative","prompt":"Türkçede \"kitap\" sözcüğüne bulunma durumu eki (-da/-de/-ta/-te) eklendiğinde doğru yazım nedir? Yalnızca kelimeyi yaz.","expected":"kitapta"}
+{"id":"tr-consonant-softening","prompt":"Türkçede \"ağaç\" sözcüğüne belirtme durumu eki (-ı) eklendiğinde oluşan doğru yazım nedir? Yalnızca kelimeyi yaz.","expected":"ağacı"}
+{"id":"tr-capital","prompt":"Türkiye'nin başkenti nedir? Yalnızca tek kelime yaz.","expected":"Ankara"}
+{"id":"tr-word-count","prompt":"\"Hava bugün çok güzel görünüyor.\" cümlesinde kaç kelime vardır? Yalnızca rakam yaz.","expected":"5"}
+{"id":"tr-char-count","prompt":"\"İstanbul\" kelimesinde kaç harf vardır? Yalnızca rakam yaz.","expected":"8"}
+{"id":"tr-upper-dotless","prompt":"\"ıspanak\" kelimesini Türkçe kurallarına göre tamamen büyük harfe çevir. Yalnızca kelimeyi yaz.","expected":"ISPANAK"}
+{"id":"tr-lower-dotted","prompt":"\"İSTANBUL\" kelimesini Türkçe kurallarına göre tamamen küçük harfe çevir. Yalnızca kelimeyi yaz.","expected":"istanbul"}
+{"id":"tr-lower-dotless","prompt":"\"IŞIK\" kelimesini Türkçe kurallarına göre tamamen küçük harfe çevir. Yalnızca kelimeyi yaz.","expected":"ışık"}
+{"id":"tr-antonym","prompt":"\"uzak\" kelimesinin zıt anlamlısı nedir? Yalnızca tek kelime yaz.","expected":"yakın"}
+{"id":"tr-math-word-problem","prompt":"Bir kutuda 15 kırmızı ve 9 mavi bilye var. 6 kırmızı bilye çıkarılırsa kutuda toplam kaç bilye kalır? Yalnızca rakam yaz.","expected":"18"}
+{"id":"tr-logic-order","prompt":"Ayşe, Burak'tan uzun; Burak ise Cem'den uzundur. En kısa kişi kimdir? Yalnızca adı yaz.","expected":"Cem"}

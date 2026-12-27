@@ -1,0 +1,245 @@
+{
+  "schema_version": "2.0.0",
+  "snapshot_date": "2026-11-29",
+  "source": "README.md",
+  "missing_defaults": [
+    {
+      "tag": "qwen2.5-coder:7b",
+      "source": "https://github.com/sezercoder-bot/local-ollama-agent",
+      "notes": "Documented default model in Local Ollama Assistant; absent from the November 29, 2026 installed-model snapshot."
+    }
+  ],
+  "models": [
+    {
+      "tag": "hf.co/HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive:Q4_K_M",
+      "params": "4B",
+      "params_b": 4,
+      "quantization": "Q4_K_M",
+      "quantization_inferred": false,
+      "family": "qwen3.5",
+      "size_gb": 3.4,
+      "context_default": 4096,
+      "context_source": "ollama-default",
+      "capabilities": ["fast", "general", "coding", "turkish"],
+      "alias_of": null,
+      "local_alias": false,
+      "kv_profile": {
+        "layers": 36,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "source": "estimated-by-scale"
+      },
+      "notes": "Compact 4B Q4_K_M Hugging Face GGUF; smallest footprint in snapshot and fastest option for low-VRAM GPUs."
+    },
+    {
+      "tag": "qwen35-9b-kodcu:latest",
+      "params": "9B",
+      "params_b": 9,
+      "quantization": "Q4_K_M",
+      "quantization_inferred": true,
+      "family": "qwen3.5",
+      "size_gb": 6.5,
+      "context_default": 4096,
+      "context_source": "ollama-default",
+      "capabilities": ["coding", "turkish", "reasoning", "general"],
+      "alias_of": "hf.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive:Q4_K_M",
+      "local_alias": true,
+      "kv_profile": {
+        "layers": 32,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "source": "estimated-by-scale"
+      },
+      "notes": "Locally named Turkish coding alias ('kodcu' = coder); 6.5 GB size matches the Qwen3.5-9B Q4_K_M entry. Quantization inferred from matched size."
+    },
+    {
+      "tag": "fable-27b:iq3-m",
+      "params": "27B",
+      "params_b": 27,
+      "quantization": "IQ3_M",
+      "quantization_inferred": false,
+      "family": "fable",
+      "size_gb": 14,
+      "context_default": 4096,
+      "context_source": "ollama-default",
+      "capabilities": ["reasoning", "general", "coding", "turkish"],
+      "alias_of": null,
+      "local_alias": true,
+      "kv_profile": {
+        "layers": 64,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "source": "estimated-by-scale"
+      },
+      "notes": "Local 27B IQ3_M tag (14 GB). Distinct reported size from the 13 GB Qwen3.8-27B entries."
+    },
+    {
+      "tag": "qwen38-27b-uncensored-aggressive-131072:latest",
+      "params": "27B",
+      "params_b": 27,
+      "quantization": "IQ3_M",
+      "quantization_inferred": true,
+      "family": "qwen3.8",
+      "size_gb": 13,
+      "context_default": 131072,
+      "context_source": "tag-suffix",
+      "capabilities": ["reasoning", "coding", "turkish", "general"],
+      "alias_of": "hf.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF:IQ3_M",
+      "local_alias": true,
+      "kv_profile": {
+        "layers": 64,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "source": "estimated-by-scale"
+      },
+      "notes": "Local 131072-context alias matching Qwen3.8-27B MTP IQ3_M (13 GB). High KV-cache demand at full 131k context; consider q8_0 or q4_0 KV quantization."
+    },
+    {
+      "tag": "bimo-7b-cyberagent-32768:latest",
+      "params": "7B",
+      "params_b": 7,
+      "quantization": "Q4_K_M",
+      "quantization_inferred": true,
+      "family": "bimo",
+      "size_gb": 4.7,
+      "context_default": 32768,
+      "context_source": "tag-suffix",
+      "capabilities": ["fast", "coding", "reasoning", "general"],
+      "alias_of": "hf.co/mradermacher/Bimo-7B-CyberAgent-GGUF:Q4_K_M",
+      "local_alias": true,
+      "kv_profile": {
+        "layers": 28,
+        "kv_heads": 4,
+        "head_dim": 128,
+        "source": "estimated-by-scale"
+      },
+      "notes": "Local 32768-context alias matching Bimo-7B-CyberAgent Q4_K_M (4.7 GB)."
+    },
+    {
+      "tag": "qwen35-9b-uncensored-aggressive-262144:latest",
+      "params": "9B",
+      "params_b": 9,
+      "quantization": "Q4_K_M",
+      "quantization_inferred": true,
+      "family": "qwen3.5",
+      "size_gb": 6.5,
+      "context_default": 262144,
+      "context_source": "tag-suffix",
+      "capabilities": ["reasoning", "coding", "turkish", "general"],
+      "alias_of": "hf.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive:Q4_K_M",
+      "local_alias": true,
+      "kv_profile": {
+        "layers": 32,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "source": "estimated-by-scale"
+      },
+      "notes": "Local 262144-context alias matching Qwen3.5-9B Q4_K_M (6.5 GB). Full 262k KV cache exceeds typical consumer VRAM without aggressive KV quantization."
+    },
+    {
+      "tag": "hf.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF:IQ3_M",
+      "params": "27B",
+      "params_b": 27,
+      "quantization": "IQ3_M",
+      "quantization_inferred": false,
+      "family": "qwen3.8",
+      "size_gb": 13,
+      "context_default": 4096,
+      "context_source": "ollama-default",
+      "capabilities": ["reasoning", "coding", "turkish", "general"],
+      "alias_of": null,
+      "local_alias": false,
+      "kv_profile": {
+        "layers": 64,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "source": "estimated-by-scale"
+      },
+      "notes": "Upstream Hugging Face Qwen3.8-27B MTP IQ3_M GGUF (13 GB); strongest weight class in snapshot when VRAM permits."
+    },
+    {
+      "tag": "hf.co/mradermacher/Bimo-7B-CyberAgent-GGUF:Q4_K_M",
+      "params": "7B",
+      "params_b": 7,
+      "quantization": "Q4_K_M",
+      "quantization_inferred": false,
+      "family": "bimo",
+      "size_gb": 4.7,
+      "context_default": 4096,
+      "context_source": "ollama-default",
+      "capabilities": ["fast", "coding", "reasoning", "general"],
+      "alias_of": null,
+      "local_alias": false,
+      "kv_profile": {
+        "layers": 28,
+        "kv_heads": 4,
+        "head_dim": 128,
+        "source": "estimated-by-scale"
+      },
+      "notes": "Upstream Hugging Face Bimo-7B-CyberAgent Q4_K_M GGUF (4.7 GB)."
+    },
+    {
+      "tag": "hf.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive:Q4_K_M",
+      "params": "9B",
+      "params_b": 9,
+      "quantization": "Q4_K_M",
+      "quantization_inferred": false,
+      "family": "qwen3.5",
+      "size_gb": 6.5,
+      "context_default": 4096,
+      "context_source": "ollama-default",
+      "capabilities": ["general", "coding", "reasoning", "turkish"],
+      "alias_of": null,
+      "local_alias": false,
+      "kv_profile": {
+        "layers": 32,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "source": "estimated-by-scale"
+      },
+      "notes": "Upstream Hugging Face Qwen3.5-9B Q4_K_M GGUF (6.5 GB); balanced mid-tier option for 12–16 GB VRAM."
+    },
+    {
+      "tag": "gemma4-e4b-uncensored-aggressive-131072:latest",
+      "params": "E4B",
+      "params_b": 4,
+      "quantization": "Q4_K_M",
+      "quantization_inferred": true,
+      "family": "gemma4",
+      "size_gb": 6.3,
+      "context_default": 131072,
+      "context_source": "tag-suffix",
+      "capabilities": ["general", "turkish", "reasoning", "fast"],
+      "alias_of": "hf.co/HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive:Q4_K_M",
+      "local_alias": true,
+      "kv_profile": {
+        "layers": 34,
+        "kv_heads": 4,
+        "head_dim": 256,
+        "source": "estimated-by-scale"
+      },
+      "notes": "Local 131072-context alias matching Gemma-4-E4B Q4_K_M (6.3 GB). Effective 4B active class with larger embedding/extra-weight footprint; KV profile assumes conservative full-attention upper bound."
+    },
+    {
+      "tag": "hf.co/HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive:Q4_K_M",
+      "params": "E4B",
+      "params_b": 4,
+      "quantization": "Q4_K_M",
+      "quantization_inferred": false,
+      "family": "gemma4",
+      "size_gb": 6.3,
+      "context_default": 4096,
+      "context_source": "ollama-default",
+      "capabilities": ["general", "turkish", "reasoning", "fast"],
+      "alias_of": null,
+      "local_alias": false,
+      "kv_profile": {
+        "layers": 34,
+        "kv_heads": 4,
+        "head_dim": 256,
+        "source": "estimated-by-scale"
+      },
+      "notes": "Upstream Hugging Face Gemma-4-E4B Q4_K_M GGUF (6.3 GB). Effective 4B active class; KV profile assumes conservative full-attention upper bound."
+    }
+  ]
+}

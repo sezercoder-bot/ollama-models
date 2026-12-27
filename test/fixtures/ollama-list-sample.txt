@@ -1,0 +1,5 @@
+NAME                                                                ID              SIZE      MODIFIED
+hf.co/HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive:Q4_K_M     a1b2c3d4e5f6    3.4 GB    3 weeks ago
+qwen35-9b-kodcu:latest                                              112233445566    6.8 GB    2 days ago
+qwen38-27b-uncensored-aggressive-131072:latest                      deadbeef1234    13 GB     5 days ago
+qwen2.5-coder:7b                                                    cafebabe5678    4.7 GB    10 minutes ago
