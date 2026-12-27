@@ -9,10 +9,29 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ["20", "22"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
-      - name: Run benchmark suite tests
-        run: node --test benchmarks/suite.test.mjs
+          node-version: ${{ matrix.node-version }}
+      - name: Run unit and integration tests
+        run: node --test benchmarks/suite.test.mjs test/*.test.mjs
+      - name: Verify catalog matches README snapshot
+        run: node catalog.mjs verify-readme
+      - name: Validate all benchmark JSONL suites
+        run: node benchmarks/suite.mjs --validate
+      - name: Verify backward-compatible 18-case combine digest
+        run: |
+          digest=$(node benchmarks/suite.mjs benchmarks/smoke.jsonl benchmarks/reasoning.jsonl 2>&1 >/tmp/full.jsonl)
+          echo "$digest"
+          test "$digest" = "18 cases · SHA256 595e2fe28ea6eb7713933773f6e941b9d16713f3d388fc8fafe94d657693b45d"
+      - name: CLI smoke tests
+        run: |
+          node catalog.mjs list > /dev/null
+          node catalog.mjs vram qwen38-27b --context 4k,131072 --kv-quant f16,q4_0 --vram 24 > /dev/null
+          node catalog.mjs recommend --vram 16 --task coding --context 8k > /dev/null
+          node sync.mjs --input test/fixtures/ollama-list-sample.txt > /dev/null
+          node sync.mjs --input test/fixtures/api-tags-sample.json --format-out markdown > /dev/null

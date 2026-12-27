@@ -56,3 +56,91 @@ Tarihi, işletim sistemini, Ollama sürümünü, işlemciyi, ekran kartını, to
 | --- | --- | --- | ---: | ---: | ---: |
 | MODEL_A | … | … | … | … | … / 6 |
 | MODEL_B | … | … | … | … | … / 6 |
+
+---
+
+## v2.0.0 Local Model Toolkit / Yerel Model Araç Seti
+
+Zero external dependencies — Node.js 20+ built-ins only. All tools run completely offline without needing a live Ollama daemon.
+
+Sıfır harici bağımlılık — yalnızca Node.js 20+ yerleşik modülleri. Tüm araçlar çalışan bir Ollama sunucusuna ihtiyaç duymadan tamamen çevrimdışı çalışır.
+
+### 1. Structured Catalog / Yapılandırılmış Katalog (`catalog.json`, `catalog.mjs`)
+
+Inspect, filter, and verify the November 29, 2026 inventory against this README snapshot table. Fields include `params`, `quantization` (`quantization_inferred`), `family`, `size_gb`, `context_default`, `capabilities`, `alias_of`, estimated GQA `kv_profile`, and `notes`.
+
+29 Kasım 2026 envanterini filtrele, ayrıntılarını görüntüle ve bu README tablosuyla tutarlılığını doğrula.
+
+```sh
+node catalog.mjs list
+node catalog.mjs list --family qwen3.5 --task coding --max-size 7
+node catalog.mjs show qwen35-9b-kodcu
+node catalog.mjs verify-readme
+```
+
+### 2. VRAM & KV-Cache Calculator / VRAM ve KV-Önbellek Hesaplayıcı
+
+Estimates `weights + KV cache + runtime overhead` across context lengths (`4k`–`256k+`) and llama.cpp block-accurate KV quant modes (`f16`, `q8_0`, `q4_0`). Flags `fits`, `tight` (< 1 GB margin), or `partial-offload` with estimated GPU residency %.
+
+Farklı bağlam uzunlukları (`4k`–`256k+`) ve KV nicemleme kipleri (`f16`, `q8_0`, `q4_0`) için ağırlık + KV önbellek + çalışma zamanı ek yükünü hesaplar; VRAM içine sığıp sığmadığını veya kısmi CPU aktarımını (offload) işaretler.
+
+```sh
+node catalog.mjs vram qwen38-27b --context 4k,32k,131072 --kv-quant f16,q8_0,q4_0 --vram 24
+node catalog.mjs vram --all --context 8k --vram 12
+node catalog.mjs vram kodcu --context 32k --layers 32 --kv-heads 8 --head-dim 128 --vram 16 --json
+```
+
+> **Note / Not:** Because local GGUF headers and Modelfiles are not stored in this repo, `kv_profile` values in `catalog.json` are conservative scale-based estimates (`estimated-by-scale`). Override them with `--layers`, `--kv-heads`, and `--head-dim` when exact metadata is available. KV-cache bytes convert via `1024^3` (GiB), while Ollama's reported `size_gb` is treated conservatively as GiB-equivalent headroom.
+
+### 3. Hardware-Tier Recommender / Donanım Seviyesi Öneri Aracı
+
+Ranks compatible models for a target VRAM budget and task (`coding`, `reasoning`, `turkish`, `general`, `fast`) with transparent scoring, rationale, and KV-quantization downsizing tips when a model narrowly misses the budget.
+
+Hedef VRAM bütçesi ve görev türü (`coding`, `reasoning`, `turkish`, `general`, `fast`) için uygun modelleri şeffaf puanlama, gerekçe ve KV nicemleme önerileriyle sıralar.
+
+```sh
+node catalog.mjs recommend --vram 12 --task coding --context 8k
+node catalog.mjs recommend --vram 24 --task turkish --context 32k --kv-quant q8_0 --unique
+node catalog.mjs recommend --vram 8 --task fast --context 4k --json
+```
+
+### 4. Offline Sync & Diff Tool / Çevrimdışı Senkronizasyon ve Fark Aracı (`sync.mjs`)
+
+Parses `ollama list` CLI output or `/api/tags` JSON snapshots from a file or stdin, reports added/removed/size-changed/unchanged diffs, and optionally emits an updated Markdown snapshot table or `catalog.json`.
+
+`ollama list` metin çıktısını veya `/api/tags` JSON anlık görüntüsünü dosya ya da stdin üzerinden okuyarak eklenen, kaldırılan ve boyutu değişen modelleri listeler; istenirse güncel Markdown tablosu veya `catalog.json` üretir.
+
+```sh
+# Compare offline fixtures / Çevrimdışı örnek dosyalarla karşılaştır
+node sync.mjs --input test/fixtures/ollama-list-sample.txt
+node sync.mjs --input test/fixtures/api-tags-sample.json --json
+
+# Pipe directly from Ollama on another machine / Başka makineden doğrudan aktar
+ollama list | node sync.mjs --stdin
+curl -s http://localhost:11434/api/tags | node sync.mjs --stdin --format-out markdown
+curl -s http://localhost:11434/api/tags | node sync.mjs --stdin --format-out catalog --date 2026-12-27 --output catalog.next.json
+
+# Fail CI on inventory drift (exit code 2) / Fark varsa 2 çıkış kodu döndür
+node sync.mjs --input test/fixtures/ollama-list-sample.txt --fail-on-diff
+```
+
+### 5. Expanded Benchmark Suites & Validation / Genişletilmiş Test Setleri
+
+Alongside the unchanged `smoke.jsonl` (6) and `reasoning.jsonl` (12), v2.0.0 adds `coding.jsonl` (12) and `turkish.jsonl` (12) for 42 deterministic exact-match cases total. See [`benchmarks/README.md`](benchmarks/README.md).
+
+Mevcut `smoke.jsonl` (6) ve `reasoning.jsonl` (12) korunarak `coding.jsonl` (12) ve `turkish.jsonl` (12) eklendi (toplam 42 kesin eşleşmeli soru). Ayrıntılar için [`benchmarks/README.md`](benchmarks/README.md).
+
+```sh
+node benchmarks/suite.mjs --validate
+node benchmarks/suite.mjs benchmarks/smoke.jsonl benchmarks/reasoning.jsonl benchmarks/coding.jsonl benchmarks/turkish.jsonl > full-42.jsonl
+```
+
+### Tests / Testler
+
+```sh
+npm test                  # runs node --test benchmarks/suite.test.mjs test/*.test.mjs
+npm run verify            # tests + README snapshot verification + benchmark schema validation
+```
+
+See [`CHANGELOG.md`](CHANGELOG.md) for the full release history.
+

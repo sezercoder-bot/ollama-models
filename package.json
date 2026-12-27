@@ -1,0 +1,21 @@
+{
+  "name": "ollama-models",
+  "version": "2.0.0",
+  "description": "Local Ollama model catalog, VRAM/KV-cache calculator, hardware-tier recommender, offline inventory sync/diff CLI, and reproducible benchmark suites.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test benchmarks/suite.test.mjs test/*.test.mjs",
+    "verify:readme": "node catalog.mjs verify-readme",
+    "verify:benchmarks": "node benchmarks/suite.mjs --validate",
+    "verify": "npm test && npm run verify:readme && npm run verify:benchmarks",
+    "catalog": "node catalog.mjs list",
+    "vram": "node catalog.mjs vram",
+    "recommend": "node catalog.mjs recommend",
+    "sync": "node sync.mjs"
+  }
+}

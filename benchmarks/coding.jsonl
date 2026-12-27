@@ -1,0 +1,12 @@
+{"id":"code-py-dict-get-en","prompt":"In Python, what does {\"a\": 1}.get(\"b\", 9) evaluate to? Reply with digits only.","expected":"9"}
+{"id":"code-py-comp-sum-tr","prompt":"Python'da sum(x*2 for x in range(4) if x % 2 == 1) sonucu kaçtır? Yalnızca rakamları yaz.","expected":"8"}
+{"id":"code-js-filter-len-en","prompt":"In JavaScript, what is [1, 2, 2, 3].filter(x => x > 1).length? Reply with digits only.","expected":"3"}
+{"id":"code-js-typeof-null-en","prompt":"In JavaScript, what string does typeof null return? Reply with the lowercase word only.","expected":"object"}
+{"id":"code-shell-exit-tr","prompt":"Bir POSIX kabuğunda son çalıştırılan komutun çıkış kodunu tutan özel değişken nedir? Yalnızca değişkeni yaz.","expected":"$?"}
+{"id":"code-sql-distinct-en","prompt":"A SQL table t has column c with rows 'a', 'b', 'a', 'c', NULL. What does SELECT COUNT(DISTINCT c) FROM t return? Reply with digits only.","expected":"3"}
+{"id":"code-sql-limit-tr","prompt":"5 satırlı bir tabloda ORDER BY id ASC LIMIT 2 OFFSET 2 sorgusu kaç satır döndürür? Yalnızca rakam yaz.","expected":"2"}
+{"id":"code-regex-digits-en","prompt":"How many non-overlapping matches does the regex \\d+ find in \"a12b345c6\"? Reply with digits only.","expected":"3"}
+{"id":"code-bitwise-xor-en","prompt":"What is 5 ^ 3 (bitwise XOR) in decimal? Reply with digits only.","expected":"6"}
+{"id":"code-http-created-tr","prompt":"Bir HTTP isteğinde yeni kaynak başarıyla oluşturulduğunda dönen standart durum kodu nedir? Yalnızca 3 haneli sayıyı yaz.","expected":"201"}
+{"id":"code-py-mod-neg-en","prompt":"In Python 3, what is -1 % 5? Reply with digits only.","expected":"4"}
+{"id":"code-json-keys-tr","prompt":"{\"k\":1,\"m\":[10,20,30],\"n\":{\"p\":true}} JSON nesnesinin en üst düzeyinde kaç anahtar vardır? Yalnızca rakam yaz.","expected":"3"}
